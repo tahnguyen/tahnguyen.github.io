@@ -16,21 +16,14 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "dropdown-teaching-statement",
-              title: "Teaching Statement",
-              description: "",
-              section: "Dropdown",
-              handler: () => {
-                window.location.href = "/teaching/statement/";
-              },
-            },{id: "dropdown-teaching-experience",
-              title: "Teaching Experience",
-              description: "",
-              section: "Dropdown",
-              handler: () => {
-                window.location.href = "/teaching/experience/";
-              },
-            },{id: "nav-cv",
+        },{id: "nav-teaching",
+          title: "Teaching",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/_pages/teaching/";
+          },
+        },{id: "nav-cv",
           title: "CV",
           description: "",
           section: "Navigation",
