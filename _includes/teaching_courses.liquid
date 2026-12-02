@@ -1,0 +1,85 @@
+{%- comment -%}
+  Renders the course summary table and one card per course from _data/teaching.yml.
+  Included from _pages/teaching.md.
+  A course taught more than once can list its terms under "offerings"; each offering
+  can have its own term, rating, rating_source, responses, report and quotes.
+  A course without "offerings" is treated as a single offering.
+  The dashes inside the tags trim whitespace so Markdown doesn't turn the HTML into code blocks.
+{%- endcomment -%}
+<div class="teaching-courses">
+{%- for group in site.data.teaching %}
+<h3 class="teaching-institution">{{ group.institution }}</h3>
+<table class="teaching-table">
+<thead><tr><th>Term</th><th>Course</th><th>Role</th><th class="rating-col">TA rating</th></tr></thead>
+<tbody>
+{%- for c in group.courses %}
+{%- if c.offerings -%}{%- assign offs = c.offerings -%}{%- else -%}{%- assign offs = "" | split: "" | push: c -%}{%- endif %}
+<tr>
+<td>{% for o in offs %}{{ o.term }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</td>
+<td>{{ c.code }}: {{ c.title }}</td>
+<td>{{ c.role }}</td>
+<td class="rating-col">
+{%- for o in offs -%}
+{%- if o.rating -%}
+{{ o.rating }} / 5{% if o.rating_source == 'survey' %}<sup>†</sup>{% endif %}
+{%- elsif o.rating_note -%}
+<span class="muted">{{ o.rating_note }}</span>
+{%- else -%}
+<span class="muted">–</span>
+{%- endif -%}
+{%- unless forloop.last %}<br>{% endunless -%}
+{%- endfor -%}
+</td>
+</tr>
+{%- endfor %}
+</tbody>
+</table>
+{%- for c in group.courses %}
+{%- if c.offerings -%}{%- assign offs = c.offerings -%}{%- else -%}{%- assign offs = "" | split: "" | push: c -%}{%- endif -%}
+{%- assign terms = offs | map: "term" | join: ", " -%}
+{%- assign has_rating = false -%}{%- assign has_report = false -%}
+{%- for o in offs -%}{%- if o.rating -%}{%- assign has_rating = true -%}{%- endif -%}{%- if o.report -%}{%- assign has_report = true -%}{%- endif -%}{%- endfor -%}
+{%- assign has_quotes = false -%}{%- for o in offs -%}{%- if o.quotes.size > 0 -%}{%- assign has_quotes = true -%}{%- endif -%}{%- endfor %}
+<div class="course-card">
+<h4>
+{%- if c.url -%}
+{%- if c.url contains '://' -%}{%- assign course_link = c.url -%}{%- else -%}{%- assign course_link = c.url | relative_url -%}{%- endif -%}
+<a href="{{ course_link }}" target="_blank" rel="noopener">{{ c.code }}: {{ c.title }}</a>
+{%- else -%}
+{{ c.code }}: {{ c.title }}
+{%- endif -%}
+</h4>
+<p class="course-meta">{{ terms }} · {{ c.role }}{% if c.instructor %} · Instructor: {{ c.instructor }}{% endif %}</p>
+{%- if has_rating %}
+<p class="course-rating">
+{%- for o in offs -%}
+{%- if o.rating -%}
+{%- if offs.size > 1 %}{{ o.term }}: {% endif %}<strong>{{ o.rating }} / 5</strong>{% if offs.size == 1 %} overall TA rating{% endif %}{% if o.responses %} ({{ o.responses }}){% endif %}{% if o.rating_source == 'survey' %}<sup>†</sup>{% endif %}{% if o.comparison %} <span class="muted">· {{ o.comparison }}</span>{% endif %}<br>
+{%- endif -%}
+{%- endfor -%}
+</p>
+{%- endif %}
+{%- if c.materials.size > 0 or has_report %}
+<p class="course-materials">
+{%- for m in c.materials -%}
+{%- if m.url contains '://' -%}{%- assign m_link = m.url -%}{%- else -%}{%- assign m_link = m.url | relative_url -%}{%- endif -%}
+<a class="material-link" href="{{ m_link }}" target="_blank" rel="noopener">{{ m.label }}</a>
+{%- endfor -%}
+{%- for o in offs -%}{%- if o.report -%}
+<a class="material-link" href="{{ o.report | relative_url }}" target="_blank" rel="noopener">{% if offs.size > 1 %}{{ o.term }} evaluations (PDF){% else %}Evaluation report (PDF){% endif %}</a>
+{%- endif -%}{%- endfor -%}
+</p>
+{%- endif %}
+{%- if has_quotes %}
+{%- for o in offs %}
+{%- for q in o.quotes %}
+<blockquote class="eval-quote">{{ q }}{% if offs.size > 1 %} <span class="quote-term">{{ o.term }}</span>{% endif %}</blockquote>
+{%- endfor %}
+{%- endfor %}
+<p class="quote-source">Selected comments from anonymous student evaluations.</p>
+{%- endif %}
+</div>
+{%- endfor %}
+{%- endfor %}
+<p class="quote-source">Ratings are on a 1–5 scale (5 = Excellent) for the question on the TA's overall effectiveness of instruction. † From my own anonymous student survey (Google Forms), using the same question wording as Duke's official form. All other ratings are from Duke's official course evaluations.</p>
+</div>

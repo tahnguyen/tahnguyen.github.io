@@ -1,0 +1,94 @@
+# Teaching portfolio data. Each course appears once in the summary table and
+# once as a card. Leave a field out (or empty) to hide it.
+#
+# rating_source: "official" = Duke course evaluation; "survey" = my own
+# anonymous mid/end-of-term survey.
+# Internal links start with "/" (e.g. /assets/html/...); external links use https://.
+
+- institution: Duke University
+  courses:
+    - code: POLSCI 689L
+      title: Computational Methods in Social Sciences
+      term: Fall 2026
+      role: Lab Instructor
+      instructor: Jiawei Fu
+      url: https://jiaweifu.org/courses/
+      rating_note: In progress
+      materials:
+        - label: "Lab: Double Machine Learning"
+          url: /assets/html/689/dml.html
+
+    - code: Ralph Bunche Summer Institute
+      title: Probability and Basic Regression
+      term: Summer 2025, 2026
+      role: Lab Instructor
+      instructor: Dave Siegel, Stephanie Wright
+
+    - code: POLSCI 630
+      title: Probability and Basic Regression
+      role: Lab Instructor
+      instructor: Jiawei Fu
+      url: https://jiaweifu.org/courses/
+      rating: 4.55
+      responses: 11 of 16 students
+      report: /assets/pdf/evals/POLSCI-630_2026.pdf
+      materials:
+        - label: "Lab: Design-based instrumental variables"
+          url: /assets/html/630/W12_lab.html
+      offerings:
+        # Newest term first. Uncomment and fill in after Spring 2027:
+        # - term: Spring 2027
+        #   rating: "4.80"   # in quotes, so the trailing 0 is kept
+        #   rating_source: official
+        #   responses: 12 of 15 students
+        #   report: /assets/pdf/evals/POLSCI-630_2027.pdf
+        #   quotes:
+        #     - "Pick one or two comments that add something new."
+        - term: Spring 2026
+          rating: 4.55
+          rating_source:
+          responses: 11 of 16 students
+          report: /assets/pdf/evals/POLSCI-630_2026.pdf
+      quotes:
+        - "Using the white board along with the computer is really good as it helps me understand the underlying logic before starting to code."
+        - "The TA was very helpful in (1) asking comprehension questions back to the students to check for understanding, (2) providing liaison services between the students and the instructor, (3) presenting the material (in lab) in an accessible and engaging way using humor and examples thoughtfully."
+        - "Trung-Anh took extra time to explain class content in the broader context of the class which was very helpful. She would be sure to introduce topics at an appropriate rate that was helpful for both understanding something that was missed in the lecture, or for repetition."
+        - "Excellent organizational skills and well prepared for every class with slides, notes, and examples that applied various types of research topics."
+
+    - code: POLSCI 748
+      title: Causal Inference
+      term: Fall 2025
+      role: Teaching Assistant
+      instructor: Daniel Stegmueller
+      rating: 4.33
+      responses: 6 ratings from 13 students
+      report: /assets/pdf/evals/POLSCI-748.pdf
+      quotes:
+        - "Trung-Anh is fantastic and gave amazing feedback on all of the problem sets. She was also an amazingly kind and supportive person behind the scenes too."
+        - "Trung-Anh was very helpful during office hours and gave very specific feedback for the homework assignments."
+
+    - code: POLSCI 338
+      title: Political Economy of Southeast Asia (undergraduate)
+      term: Spring 2025
+      role: Teaching Assistant
+      instructor: Eddy Malesky
+
+    - code: POLSCI 731
+      title: Scope and Methods in Political Science
+      term: Fall 2024
+      role: Teaching Assistant
+      instructor: Adriane Fresh
+      rating: 4.75
+      responses: 12 of 20 students
+      report: /assets/pdf/evals/POLSCI-731.pdf
+      quotes:
+        - "Trung-Anh was very good as a TA. I thought she gave good and constructive feedback on the assignments and explained things very clearly. I was impressed by her knowledge of the substance."
+        - "The discussion sessions sometimes led by Trung-Anh were very stimulating and pertinent to course materials, and during office hours Trung-Anh gave me much constructive advice on my research project."
+        - "Trung-Anh did an excellent job at being available to us in-person or via email whenever we need clarification or help understanding our feedback on assignments."
+
+    - code: R Bootcamp
+      title: Computational Methods for Social Scientists
+      term: Fall 2023–2026
+      role: Teaching Assistant
+      instructor: Nick Eubank
+      url: https://cm4ss.com/html/index.html
